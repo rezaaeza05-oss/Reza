@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Program Total Belanja</title>
+</head>
+<body>
+
+    <h1>Program Hitung Total Belanja</h1>
+
+    <p>Masukkan harga barang (masukkan 0 jika selesai)</p>
+
+    <hr>
+
+    <div id="hasil"></div>
+
+    <script>
+
+        let total = 0;
+        let harga = -1;
+
+        // Variabel jumlah barang
+        let jumlahBarang = 0;
+
+        // Variabel diskon
+        let diskon = 0;
+
+        // Variabel total bersih
+        let totalBersih = 0;
+
+        while (harga !== 0) {
+
+            harga = parseInt(
+                prompt("Masukkan harga barang (isi 0 untuk selesai):")
+            );
+
+            // Jika input valid dan lebih dari 0
+            if (!isNaN(harga) && harga > 0) {
+
+                total += harga;
+
+                // Hitung jumlah barang
+                jumlahBarang++;
+
+            } else if (harga !== 0) {
+
+                alert("Mohon masukkan angka yang valid");
+            }
+        }
+
+        // Sistem diskon 10%
+        if (total >= 100000) {
+
+            diskon = total * 0.1;
+
+        }
+
+        // Hitung total bersih
+        totalBersih = total - diskon;
+
+        // Tampilkan hasil
+        document.getElementById("hasil").innerHTML =
+            "<h3>Total Kotor : Rp " + total + "</h3>" +
+            "<h3>Jumlah Barang : " + jumlahBarang + "</h3>" +
+            "<h3>Potongan Diskon : Rp " + diskon + "</h3>" +
+            "<h3>Total Bersih : Rp " + totalBersih + "</h3>";
+
+    </script>
+
+</body>
+</html>
